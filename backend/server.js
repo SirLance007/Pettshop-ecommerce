@@ -28,15 +28,18 @@ app.use((req, res, next) => {
 });
 
 // CORS Configuration
+// CORS Configuration
 const allowedOrigins = [
     'https://pawshop007.onrender.com',
     'https://pawshop007.vercel.app',
     'https://pawshop007-1-onrender-com.vercel.app',
     'http://localhost:5173',
     'http://localhost:3000',
+    'http://localhost',
+    'http://localhost:80',
     'https://pettshop-frontend.onrender.com',
-    'https://pettshop-prankur-frontend.onrender.com',  // Adding your specific frontend URL
-    process.env.FRONTEND_URL, // Will be added from environment variable
+    'https://pettshop-prankur-frontend.onrender.com',
+    process.env.FRONTEND_URL,
 ];
 
 const corsOptions = {
