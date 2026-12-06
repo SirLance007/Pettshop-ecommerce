@@ -3,7 +3,6 @@ import { useNavigate } from "react-router-dom";
 import PayPalButton from "./PayPalButton";
 import { useDispatch, useSelector } from "react-redux";
 import { createCheckout } from "../../redux/slices/checkoutSlice";
-import { clearCart } from "../../redux/slices/cartSlice";
 import { FaPaw, FaBone, FaHome, FaPhone, FaEnvelope, FaTruck } from "react-icons/fa";
 import { MdPets, MdLocalShipping } from "react-icons/md";
 import axios from "axios";
@@ -78,7 +77,7 @@ const Checkout = () => {
 
   const handlePaymentSuccess = async (details) => {
     try {
-      const response = await axios.put(
+      await axios.put(
         `${import.meta.env.VITE_BACKEND_URL}/api/checkout/${checkoutId}/pay`,
         { paymentStatus: "paid", paymentDetails: details },
         {
@@ -96,7 +95,7 @@ const Checkout = () => {
 
   const handleFinalizeCheckout = async (checkoutId) => {
     try {
-      const response = await axios.post(
+      await axios.post(
         `${import.meta.env.VITE_BACKEND_URL}/api/checkout/${checkoutId}/finalize`,
         {},
         {

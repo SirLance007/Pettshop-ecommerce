@@ -28,7 +28,6 @@ const Navbar = () => {
   const petEmojis = ['🐕', '🐈', '🐇', '🦜', '🐠', '🐹'];
   const [currentPetIndex, setCurrentPetIndex] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
-  const [showNotification, setShowNotification] = useState(false);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -36,14 +35,6 @@ const Navbar = () => {
       setCurrentPetIndex((prev) => (prev + 1) % petEmojis.length);
     }, 2000);
     return () => clearInterval(interval);
-  }, []);
-
-  useEffect(() => {
-    const notificationInterval = setInterval(() => {
-      setShowNotification(true);
-      setTimeout(() => setShowNotification(false), 3000);
-    }, 15000);
-    return () => clearInterval(notificationInterval);
   }, []);
 
   // Close mobile menu when route changes

@@ -4,7 +4,6 @@ import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { fetchProductsByFilters } from "../redux/slices/productSlice";
 import { FaPaw } from "react-icons/fa";
-import { motion } from "framer-motion";
 import Hero from "../components/Layout/Hero";
 import ProductGrid from "../components/Products/ProductGrid";
 import FeaturesSection from "../components/Products/FeaturesSection";

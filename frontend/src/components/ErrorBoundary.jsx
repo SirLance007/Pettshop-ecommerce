@@ -11,7 +11,7 @@ class ErrorBoundary extends React.Component {
     };
   }
 
-  static getDerivedStateFromError(error) {
+  static getDerivedStateFromError() {
     return { hasError: true };
   }
 
@@ -67,7 +67,7 @@ class ErrorBoundary extends React.Component {
                 </button>
               </div>
 
-              {process.env.NODE_ENV === 'development' && (
+              {globalThis.process?.env?.NODE_ENV === 'development' && (
                 <details className="mt-6 text-left">
                   <summary className="text-sm text-gray-500 dark:text-gray-400 cursor-pointer">
                     Technical Details

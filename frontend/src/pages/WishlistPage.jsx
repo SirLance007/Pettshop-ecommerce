@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { Link, useNavigate } from 'react-router-dom';
 import { FaHeart, FaShoppingCart, FaPaw, FaTrash } from 'react-icons/fa';
-import { motion } from 'framer-motion';
 import { removeFromWishlist, clearWishlist } from '../redux/slices/wishlistSlice';
 import { addToCart } from '../redux/slices/cartSlice';
 
@@ -10,7 +9,6 @@ const WishlistPage = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { items } = useSelector((state) => state.wishlist);
-  const [isHovered, setIsHovered] = useState(false);
   const petEmojis = ['🐕', '🐈', '🐹', '🦜', '🐠', '🐇'];
   const [currentPetIndex, setCurrentPetIndex] = useState(0);
 
@@ -44,8 +42,6 @@ const WishlistPage = () => {
       {/* Enhanced Interactive Heading */}
       <div 
         className="relative mb-8 group"
-        onMouseEnter={() => setIsHovered(true)}
-        onMouseLeave={() => setIsHovered(false)}
       >
         <div className="flex items-center gap-4">
           <div className="relative">

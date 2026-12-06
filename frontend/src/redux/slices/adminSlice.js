@@ -7,7 +7,6 @@ export const fetchUsers = createAsyncThunk(
     "admin/fetchUsers",
     async (_, { rejectWithValue }) => {
         try {
-        const token = localStorage.getItem("userToken");
         const response = await axios.get(
             `${import.meta.env.VITE_BACKEND_URL}/api/admin/users`,
             {
@@ -49,7 +48,7 @@ export const fetchUsers = createAsyncThunk(
 
     export const updateUser = createAsyncThunk(
     "admin/updateUser",
-    async ({ id, name, email, role }) => {
+    async ({ id, name, email, role }, { rejectWithValue }) => {
         try {
         const response = await axios.put(
             `${import.meta.env.VITE_BACKEND_URL}/api/admin/users/${id}`,

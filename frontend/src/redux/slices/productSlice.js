@@ -6,7 +6,7 @@ import axios from "axios";
 
 export const fetchProductsByFilters = createAsyncThunk(
     "products/fetchByFilters",
-    async (filters, { rejectWithValue }) => {
+    async (filters) => {
     const {
         collection,
         size,

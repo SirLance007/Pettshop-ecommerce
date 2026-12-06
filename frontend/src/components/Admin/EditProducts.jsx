@@ -9,7 +9,7 @@ const EditProducts = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { id } = useParams();
-  const { selectedProduct, loading, error } = useSelector(
+  const { selectedProduct } = useSelector(
     (state) => state.products
   );
 
@@ -33,8 +33,6 @@ const EditProducts = () => {
     ],
   });
 
-  const [uploading, setUploading] = useState(false);
-  const [replaceIndex, setReplaceIndex] = useState(null);
   const fileInputRef = React.useRef();
 
   useEffect(() => {
@@ -81,6 +79,7 @@ const EditProducts = () => {
       toast.success("Product updated successfully!");
       navigate("/admin/products");
     } catch (error) {
+      console.error(error);
       toast.error("Failed to update product.");
     }
   };
@@ -91,7 +90,6 @@ const EditProducts = () => {
     const formData = new FormData();
     formData.append("image", file);
     try {
-      setUploading(true);
       const { data } = await axios.post(
         `${import.meta.env.VITE_BACKEND_URL}/api/upload`,
         formData,
@@ -122,10 +120,9 @@ const EditProducts = () => {
         return { ...prevData, images: newImages };
       });
     } catch (error) {
+      console.error(error);
       toast.error("Image upload failed. See console for details.");
     } finally {
-      setUploading(false);
-      setReplaceIndex(null);
       if (fileInputRef.current) fileInputRef.current.value = ""; // Reset file input
     }
   };
