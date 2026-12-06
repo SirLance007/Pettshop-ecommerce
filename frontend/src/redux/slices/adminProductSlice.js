@@ -4,7 +4,7 @@ import axios from "axios";
 // Async thunk to fetch products
 export const fetchAdminProducts = createAsyncThunk(
   "adminProducts/fetchProducts",
-  async () => {
+  async (_, { rejectWithValue }) => {
     try {
       const response = await axios.get(
         `${import.meta.env.VITE_BACKEND_URL}/api/admin/products`,
@@ -47,7 +47,7 @@ export const createProduct = createAsyncThunk(
 // Async thunk to update an existing product
 export const updateProduct = createAsyncThunk(
   "adminProducts/updateProduct",
-  async ({ productId, productData }) => {
+  async ({ productId, productData }, { rejectWithValue }) => {
     try {
       const response = await axios.put(
         `${import.meta.env.VITE_BACKEND_URL}/api/admin/products/${productId}`,

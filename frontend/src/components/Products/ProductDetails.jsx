@@ -28,7 +28,6 @@ const ProductDetails = ({ productId }) => {
   const [selectedColor, setSelectedColor] = useState("");
   const [quantity, setQuantity] = useState(1);
   const [isButtonDisabled, setIsButtonDisabled] = useState(false);
-  const [isWishlistHovered, setIsWishlistHovered] = useState(false);
   const location = useLocation();
 
   const productFetchId = productId || id;
@@ -323,8 +322,6 @@ const ProductDetails = ({ productId }) => {
                     Add to Cart
                   </button>
                   <button
-                    onMouseEnter={() => setIsWishlistHovered(true)}
-                    onMouseLeave={() => setIsWishlistHovered(false)}
                     onClick={handleWishlistToggle}
                     className={`p-3 rounded-xl transition-colors duration-300 ${
                       isInWishlist 

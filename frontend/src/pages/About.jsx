@@ -1,5 +1,4 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import { FaPaw, FaBone, FaHeart, FaShieldAlt } from 'react-icons/fa';
 import { MdPets, MdLocalShipping } from 'react-icons/md';
 import { GiDogBowl } from 'react-icons/gi';

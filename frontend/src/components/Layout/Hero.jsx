@@ -1,7 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { FaPaw, FaBone } from "react-icons/fa";
-import { motion } from "framer-motion";
 
 const Hero = () => {
   return (

@@ -1,7 +1,7 @@
 import React from "react";
 import { Ri24HoursLine } from "react-icons/ri";
 import { RiDeleteBin3Line } from "react-icons/ri";
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
 import {
   removeFromCart,
   updateCartItemQuantity,

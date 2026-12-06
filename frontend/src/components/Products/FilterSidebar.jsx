@@ -51,9 +51,6 @@ const FilterSideBar = ({ isMobile, onClose }) => {
 
     const categories = ["Clothing", "Accessories", "Food", "Toys", "Grooming"];
     const brands = ["PawStyle", "PetCo", "Royal Canin", "Zanzmer", "PawIndia"];
-    const sizes = ["XS", "S", "M", "L", "XL", "XXL"];
-    const colors = ["Red", "Blue", "Green", "Black", "White", "Yellow", "Pink", "Purple", "Orange"];
-    const materials = ["Cotton", "Polyester", "Nylon", "Wool", "Leather"];
     const petTypes = ["Dogs", "Cats", "Birds", "Small Pets"];
 
     const categoryIcons = {

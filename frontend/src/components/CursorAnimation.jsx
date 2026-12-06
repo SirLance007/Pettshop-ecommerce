@@ -76,7 +76,7 @@ const CursorAnimation = () => {
       </div>
 
       {/* Trail of paw prints */}
-      {pawPrints.map((paw, index) => {
+      {pawPrints.map((paw) => {
         const age = Date.now() - paw.timestamp;
         const opacity = Math.max(0, 0.4 - (age / 2000) * 0.4); // Fade from 0.4 to 0 over 2 seconds
         const scale = paw.scale * (1 - age / 2000 * 0.3); // Gradually reduce scale

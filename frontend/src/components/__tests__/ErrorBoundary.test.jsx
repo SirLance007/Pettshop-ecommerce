@@ -36,7 +36,7 @@ describe('ErrorBoundary Component', () => {
   });
 
   it('renders error UI when an error occurs', () => {
-    const { container } = render(
+    render(
       <ErrorBoundary>
         <ThrowError />
       </ErrorBoundary>

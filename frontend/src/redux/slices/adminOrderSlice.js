@@ -55,7 +55,7 @@ export const deleteOrder = createAsyncThunk(
           },
         }
       );
-      return id;
+      return orderId;
     } catch (error) {
       return rejectWithValue(error.response.data);
     }

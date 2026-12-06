@@ -1,7 +1,6 @@
 import React from "react";
 import { FaShippingFast, FaPaw, FaBone, FaShieldAlt } from "react-icons/fa";
 import { MdPayments } from "react-icons/md";
-import { motion } from "framer-motion";
 
 const FeaturesSection = () => {
   const containerVariants = {

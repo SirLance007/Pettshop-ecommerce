@@ -22,7 +22,6 @@ const mockStore = configureStore([]);
 
 describe('Search Integration', () => {
   let store;
-  const mockNavigate = jest.fn();
 
   beforeEach(() => {
     store = mockStore({
