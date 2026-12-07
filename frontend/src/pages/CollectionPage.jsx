@@ -8,7 +8,7 @@ import { useParams, useSearchParams } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { fetchProductsByFilters } from "../redux/slices/productSlice";
 import { useSelector } from "react-redux";
-import { AnimatePresence } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 
 const CollectionPage = () => {
   const { collection } = useParams();
