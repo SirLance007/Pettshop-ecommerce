@@ -40,6 +40,7 @@ const allowedOrigins = [
     'http://localhost:80',
     'https://pettshop-frontend.onrender.com',
     'https://pettshop-prankur-frontend.onrender.com',
+    'https://*.amplifyapp.com',
     process.env.FRONTEND_URL,
 ];
 
@@ -47,7 +48,7 @@ const corsOptions = {
     origin: function (origin, callback) {
         // Allow requests with no origin (like mobile apps, curl requests)
         if (!origin) return callback(null, true);
-        
+
         // Check if the origin is allowed
         const isAllowed = allowedOrigins.some(allowedOrigin => {
             // Handle wildcard subdomains
@@ -76,24 +77,24 @@ app.use(cors(corsOptions));
 connectDB();
 
 // API Routes
-app.get("/" , (req,res) => {
+app.get("/", (req, res) => {
     res.send("WELCOME TO PAWSHOP API");
 });
 
 app.get("/health", healthCheck);
-app.use("/api/users" , userRoutes);
-app.use("/api/products" , productRoutes);
-app.use("/api/cart" , cartRoutes);
-app.use("/api/checkout" , checkoutRoutes);
-app.use("/api/orders" , orderRoutes);
-app.use("/api/upload" , uploadRoutes);
-app.use("/api/subscribe" , subscribeRoutes);
+app.use("/api/users", userRoutes);
+app.use("/api/products", productRoutes);
+app.use("/api/cart", cartRoutes);
+app.use("/api/checkout", checkoutRoutes);
+app.use("/api/orders", orderRoutes);
+app.use("/api/upload", uploadRoutes);
+app.use("/api/subscribe", subscribeRoutes);
 
 // Admin Routes
-app.use("/api/admin/users" , adminRoutes);
-app.use("/api/admin/products" , productAdminRoutes);
-app.use("/api/admin/orders" , orderAdminRoutes);
+app.use("/api/admin/users", adminRoutes);
+app.use("/api/admin/products", productAdminRoutes);
+app.use("/api/admin/orders", orderAdminRoutes);
 
-app.listen(PORT , () => {
+app.listen(PORT, () => {
     console.log(`Server is running on http://localhost:${PORT}`)
 })
