@@ -1,0 +1,22 @@
+services:
+    backend:
+        image: ghcr.io/sirlance007/pettshop-ecommerce/backend:latest
+        container_name: pettshop-backend
+        restart: unless-stopped
+        pull_policy: always
+        ports:
+            - "9000:9000"
+        env_file:
+            - ../backend/.env
+        environment:
+            - PORT=9000
+
+    frontend:
+        image: ghcr.io/sirlance007/pettshop-ecommerce/frontend:latest
+        container_name: pettshop-frontend
+        restart: unless-stopped
+        pull_policy: always
+        ports:
+            - "80:80"
+        depends_on:
+            - backend
