@@ -131,3 +131,22 @@ jobs:
           labels: ${{ steps.meta-frontend.outputs.labels }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+  
+  deploy-to-ec2: 
+      name: Deploy to AWS EC2
+      runs-on: ubuntu-latest
+      needs: [docker-build-and-push]
+      if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+      steps:
+        - name: Deploy via SSH
+          uses: appleboy/ssh-action@v1
+          with:
+            host: ${{ secrets.EC2_HOST }}
+            username: ${{ secrets.EC2_USER }}
+            key: ${{ secrets.EC2_SSH_KEY }}
+            script: |
+              cd ~/Pettshop-ecommerce
+              git pull origin main 
+              docker compose -f docker/docker-compose.prod.yaml pull
+              docker compose -f docker/docker-compose.prod.yaml up -d --remove-orphans
+              docker image prune -f
