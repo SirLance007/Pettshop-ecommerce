@@ -12,6 +12,7 @@ const subscribeRoutes = require("./routes/subscribeRoute");
 const adminRoutes = require("./routes/adminRoutes");
 const productAdminRoutes = require("./routes/productAdminRoutes");
 const orderAdminRoutes = require("./routes/adminOrderRoutes");
+const healthCheck = require("./routes/healtcheckRoute");
 
 dotenv.config();
 
@@ -78,6 +79,8 @@ connectDB();
 app.get("/" , (req,res) => {
     res.send("WELCOME TO PAWSHOP API");
 });
+
+app.get("/health", healthCheck);
 app.use("/api/users" , userRoutes);
 app.use("/api/products" , productRoutes);
 app.use("/api/cart" , cartRoutes);

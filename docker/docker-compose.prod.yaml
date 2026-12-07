@@ -10,6 +10,17 @@ services:
             - ../backend/.env
         environment:
             - PORT=9000
+        healthcheck:
+            test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:9000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+            interval: 30s
+            timeout: 5s
+            retries: 3
+            start_period: 15s
+        logging:
+            driver: "json-file"
+            options:
+                max-size: "10m"
+                max-file: "3"
 
     frontend:
         image: ghcr.io/sirlance007/pettshop-ecommerce/frontend:latest
@@ -19,4 +30,16 @@ services:
         ports:
             - "80:80"
         depends_on:
-            - backend
+            backend:
+                condition: service_healthy
+        healthcheck:
+            test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1/"]
+            interval: 30s
+            timeout: 5s
+            retries: 3
+            start_period: 10s
+        logging:
+            driver: "json-file"
+            options:
+                max-size: "10m"
+                max-file: "3"
