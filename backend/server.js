@@ -41,6 +41,8 @@ const allowedOrigins = [
     'https://pettshop-frontend.onrender.com',
     'https://pettshop-prankur-frontend.onrender.com',
     'https://*.amplifyapp.com',
+    'https://*.amplify.app',
+    'https://pettshop-ecommerce.amplify.app',
     process.env.FRONTEND_URL,
 ];
 
