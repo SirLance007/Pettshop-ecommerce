@@ -7,12 +7,13 @@ import { logout } from "../redux/slices/authSlice";
 import { clearCart } from "../redux/slices/cartSlice";
 import { toast } from "react-toastify";
 
+const petEmojis = ['🐕', '🐈', '🐇', '🦜', '🐠', '🐹'];
+
 const Profile = () => {
   const { user } = useSelector((state) => state.auth);
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const [isHovered, setIsHovered] = useState(false);
-  const petEmojis = ['🐕', '🐈', '🐇', '🦜', '🐠', '🐹'];
   const [currentPetIndex, setCurrentPetIndex] = useState(0);
 
   useEffect(() => {

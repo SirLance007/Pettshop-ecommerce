@@ -6,11 +6,12 @@ import { FaHeart, FaShoppingCart, FaPaw, FaTrash } from 'react-icons/fa';
 import { removeFromWishlist, clearWishlist } from '../redux/slices/wishlistSlice';
 import { addToCart } from '../redux/slices/cartSlice';
 
+const petEmojis = ['🐕', '🐈', '🐹', '🦜', '🐠', '🐇'];
+
 const WishlistPage = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { items } = useSelector((state) => state.wishlist);
-  const petEmojis = ['🐕', '🐈', '🐹', '🦜', '🐠', '🐇'];
   const [currentPetIndex, setCurrentPetIndex] = useState(0);
 
   React.useEffect(() => {

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
   HiOutlineUser,
   HiOutlineShoppingBag,
@@ -15,7 +15,8 @@ import { IoMdClose } from "react-icons/io";
 import SearchBar from "./SearchBar";
 import CartDrawer from "../Layout/CartDrawer";
 import { useSelector } from "react-redux";
-import { useNavigate } from "react-router-dom";
+
+const petEmojis = ['🐕', '🐈', '🐇', '🦜', '🐠', '🐹'];
 
 const Navbar = () => {
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -25,10 +26,10 @@ const Navbar = () => {
   const { user } = useSelector((state) => state.auth);
   const { items: wishlistItems } = useSelector((state) => state.wishlist);
   const cartItemCount = cart?.products?.length || 0;
-  const petEmojis = ['🐕', '🐈', '🐇', '🦜', '🐠', '🐹'];
   const [currentPetIndex, setCurrentPetIndex] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
   const navigate = useNavigate();
+  const location = useLocation();
 
   useEffect(() => {
     const interval = setInterval(() => {

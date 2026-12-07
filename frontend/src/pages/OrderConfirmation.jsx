@@ -6,6 +6,8 @@ import { useNavigate } from "react-router-dom";
 import { clearCart } from "../redux/slices/cartSlice";
 import { getAllOrders } from "../redux/slices/orderSlice";
 
+const petEmojis = ['🐕', '🐈', '🐇', '🦜', '🐠', '🐹'];
+
 const OrderConfirmation = () => {
     const dispatch = useDispatch();
     const navigate = useNavigate();
@@ -44,7 +46,6 @@ const OrderConfirmation = () => {
     };
 
     // Animation variants for different pet emojis
-    const petEmojis = ['🐕', '🐈', '🐇', '🦜', '🐠', '🐹'];
     const [currentPetIndex, setCurrentPetIndex] = useState(0);
 
     useEffect(() => {

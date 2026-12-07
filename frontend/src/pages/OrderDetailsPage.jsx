@@ -3,6 +3,8 @@ import { useSelector, useDispatch } from "react-redux";
 import { useParams, useNavigate, useSearchParams } from "react-router-dom";
 import { fetchOrderDetails } from "../redux/slices/orderSlice";
 
+const petEmojis = ['🐕', '🐈', '🐇', '🦜', '🐠', '🐹'];
+
 const OrderDetailsPage = () => {
     const { id } = useParams();
     const navigate = useNavigate();
@@ -11,7 +13,6 @@ const OrderDetailsPage = () => {
     const [activeTab, setActiveTab] = useState(searchParams.get('tab') || 'summary');
 
     const { orderDetails, loading, error } = useSelector((state) => state.order);
-    const petEmojis = ['🐕', '🐈', '🐇', '🦜', '🐠', '🐹'];
     const [currentPetIndex, setCurrentPetIndex] = useState(0);
 
     useEffect(() => {

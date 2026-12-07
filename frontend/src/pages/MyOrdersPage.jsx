@@ -5,11 +5,12 @@ import { getAllOrders } from "../redux/slices/orderSlice";
 import { FaPaw } from "react-icons/fa";
 import { toast } from "react-toastify";
 
+const petEmojis = ['🐕', '🐈', '🐇', '🦜', '🐠', '🐹'];
+
 const MyOrdersPage = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const [isHovered, setIsHovered] = useState(false);
-  const petEmojis = ['🐕', '🐈', '🐇', '🦜', '🐠', '🐹'];
   const [currentPetIndex, setCurrentPetIndex] = useState(0);
 
   // Get user authentication state

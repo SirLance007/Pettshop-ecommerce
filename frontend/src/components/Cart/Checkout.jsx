@@ -7,12 +7,13 @@ import { FaPaw, FaBone, FaHome, FaPhone, FaEnvelope, FaTruck } from "react-icons
 import { MdPets, MdLocalShipping } from "react-icons/md";
 import axios from "axios";
 
+const petEmojis = ['🐕', '🐈', '🐇', '🦜', '🐠', '🐹'];
+
 const Checkout = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { cart, loading, error } = useSelector((state) => state.cart);
   const { user } = useSelector((state) => state.auth);
-  const petEmojis = ['🐕', '🐈', '🐇', '🦜', '🐠', '🐹'];
   const [currentPetIndex, setCurrentPetIndex] = useState(0);
 
   // Constants for shipping
