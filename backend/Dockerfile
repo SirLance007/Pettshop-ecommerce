@@ -7,7 +7,7 @@ WORKDIR /app
 # Copy the json 
 COPY package*.json /.
 # Run the build
-RUN npm install
+RUN npm ci --omit=dev
 
 COPY . . 
 # Port exposed 9000

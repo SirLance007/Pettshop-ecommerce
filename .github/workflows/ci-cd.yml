@@ -64,7 +64,7 @@ jobs:
 
       - name: Build production bundle
         env:
-          VITE_BACKEND_URL: ""
+          VITE_BACKEND_URL: "https://pettshop-ecommerce.onrender.com"
           VITE_PAYPAL_CLIENT_ID: ${{ secrets.VITE_PAYPAL_CLIENT_ID || 'sb' }}
         run: npm run build
 
