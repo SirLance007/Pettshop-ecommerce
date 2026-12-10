@@ -14,14 +14,53 @@ const CollectionPage = () => {
   const { collection } = useParams();
   const [searchParams] = useSearchParams();
   const dispatch = useDispatch();
-  const { products, loading, error } = useSelector((state) => state.products);
+  const { products, loading, loadingMore, error, hasMore, totalProducts } = useSelector(
+    (state) => state.products
+  );
   const sidebarRef = useRef(null);
+  const loadMoreRef = useRef(null);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [page, setPage] = useState(1);
+  const prevFilterKeyRef = useRef(null);
 
   useEffect(() => {
+    const filterKey = `${collection || ""}?${searchParams.toString()}`;
+    const isFilterChanged =
+      prevFilterKeyRef.current !== null && prevFilterKeyRef.current !== filterKey;
+    prevFilterKeyRef.current = filterKey;
+
+    if (isFilterChanged && page !== 1) {
+      setPage(1);
+      return;
+    }
+
     const queryParams = Object.fromEntries([...searchParams]);
-    dispatch(fetchProductsByFilters({ collection, ...queryParams }));
-  }, [dispatch, collection, searchParams]);
+    dispatch(
+      fetchProductsByFilters({
+        collection,
+        ...queryParams,
+        page,
+        limit: 12,
+      })
+    );
+  }, [dispatch, collection, searchParams, page]);
+
+  useEffect(() => {
+    const node = loadMoreRef.current;
+    if (!node || !hasMore || loading || loadingMore) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting) {
+          setPage((prev) => prev + 1);
+        }
+      },
+      { rootMargin: "200px" }
+    );
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [hasMore, loading, loadingMore]);
 
   const toggleSidebar = () => {
     setIsSidebarOpen(!isSidebarOpen);
@@ -144,6 +183,25 @@ const CollectionPage = () => {
 
           {/* Product Grid */}
           <ProductGrid products={products} loading={loading} error={error} />
+
+          {/* Infinite Scroll Sentinel */}
+          <div ref={loadMoreRef} className="h-4" />
+
+          {/* Loading More Indicator */}
+          {loadingMore && (
+            <div className="flex items-center justify-center py-8">
+              <div className="text-pet-brown text-base font-medium flex items-center gap-2">
+                Loading more products <FaPaw className="animate-spin" />
+              </div>
+            </div>
+          )}
+
+          {/* End of Results Indicator */}
+          {!loading && !loadingMore && !hasMore && products.length > 0 && (
+            <div className="text-center py-6 text-sm text-gray-500">
+              Showing all {totalProducts} products
+            </div>
+          )}
         </div>
       </div>
     </div>

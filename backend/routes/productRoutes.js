@@ -105,6 +105,7 @@ router.get("/", async (req, res) => {
       material,
       brand,
       limit,
+      page,
       sortBy,
       petType
     } = req.query;
@@ -193,11 +194,27 @@ router.get("/", async (req, res) => {
       }
     }
 
-    const products = await Product.find(query)
-      .sort(sort)
-      .limit(Number(limit) || 0);
+    // Always include _id tie-breaker for consistent pagination order
+    sort._id = 1;
 
-    res.json(products);
+    const pageNumber = Math.max(1, Number(page) || 1);
+    const limitNumber = Math.max(1, Number(limit) || 12);
+    const skip = (pageNumber - 1) * limitNumber;
+
+    const [totalProducts, products] = await Promise.all([
+      Product.countDocuments(query),
+      Product.find(query).sort(sort).skip(skip).limit(limitNumber),
+    ]);
+
+    const totalPages = Math.ceil(totalProducts / limitNumber) || 1;
+
+    res.json({
+      products,
+      currentPage: pageNumber,
+      totalPages,
+      totalProducts,
+      hasMore: pageNumber < totalPages,
+    });
   } catch (error) {
     console.error(error);
     res.status(500).json({ message: "Server Error", error: error.message });

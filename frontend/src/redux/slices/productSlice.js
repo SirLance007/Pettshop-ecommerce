@@ -19,6 +19,7 @@ export const fetchProductsByFilters = createAsyncThunk(
         material,
         brand,
         limit,
+        page,
         sortBy,
         petType,
     } = filters || {};
@@ -35,6 +36,7 @@ export const fetchProductsByFilters = createAsyncThunk(
     if (material) query.append("material", material);
     if (brand) query.append("brand", brand);
     if (limit) query.append("limit", limit);
+    if (page) query.append("page", page);
     if (sortBy) query.append("sortBy", sortBy);
     if (petType) query.append("petType", petType);
 
@@ -93,7 +95,12 @@ const productSlice = createSlice({
     selectedProduct: null,
     similarProducts: [],
     loading: false,
+    loadingMore: false,
     error: null,
+    currentPage: 1,
+    totalPages: 1,
+    totalProducts: 0,
+    hasMore: false,
     filters: {
       category: "",
       size: "",
@@ -133,16 +140,50 @@ const productSlice = createSlice({
   extraReducers: (builder) => {
     builder
       // handle fetching products with filter
-      .addCase(fetchProductsByFilters.pending, (state) => {
-        state.loading = true;
+      .addCase(fetchProductsByFilters.pending, (state, action) => {
+        const requestedPage = Number(action.meta.arg?.page) || 1;
+        if (requestedPage > 1) {
+          state.loadingMore = true;
+        } else {
+          state.loading = true;
+        }
         state.error = null;
       })
       .addCase(fetchProductsByFilters.fulfilled, (state, action) => {
         state.loading = false;
-        state.products = Array.isArray(action.payload) ? action.payload : [];
+        state.loadingMore = false;
+
+        const payload = action.payload;
+        const incomingProducts = Array.isArray(payload)
+          ? payload
+          : payload?.products || [];
+        const requestedPage = Number(action.meta.arg?.page) || 1;
+
+        if (requestedPage > 1) {
+          const existingIds = new Set(state.products.map((p) => p._id));
+          const uniqueNewProducts = incomingProducts.filter(
+            (p) => !existingIds.has(p._id)
+          );
+          state.products = [...state.products, ...uniqueNewProducts];
+        } else {
+          state.products = incomingProducts;
+        }
+
+        if (!Array.isArray(payload) && payload) {
+          state.currentPage = payload.currentPage ?? requestedPage;
+          state.totalPages = payload.totalPages ?? 1;
+          state.totalProducts = payload.totalProducts ?? incomingProducts.length;
+          state.hasMore = Boolean(payload.hasMore);
+        } else {
+          state.currentPage = 1;
+          state.totalPages = 1;
+          state.totalProducts = incomingProducts.length;
+          state.hasMore = false;
+        }
       })
       .addCase(fetchProductsByFilters.rejected, (state, action) => {
         state.loading = false;
+        state.loadingMore = false;
         state.error = action.error.message;
       })
 
