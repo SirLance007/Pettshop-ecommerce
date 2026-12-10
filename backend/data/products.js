@@ -745,6 +745,8 @@ for (let i = 0; i < 57; i++) {
   });
 }
 
-const allProducts = [...products, ...additionalProducts];
+const extraProducts = require("./extraProducts");
+
+const allProducts = [...products, ...additionalProducts, ...extraProducts];
 
 module.exports = allProducts;
